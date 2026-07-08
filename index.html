@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Red Flag & Green Flag Tracker</title>
+    <meta
+      name="description"
+      content="A modern CRUD app to track green flags and red flags from personal interactions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-card">
+        <div class="brand-group">
+          <div class="logo-badge">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div>
+            <p class="eyebrow">Modern Personal Tracker</p>
+            <h1>Red Flag & Green Flag Tracker</h1>
+            <p class="subtitle">
+              Catat kesan, pengalaman, dan momen penting dari setiap interaksi.
+            </p>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </header>
+
+      <section class="stats-grid" id="statsGrid">
+        <article class="stat-card accent-pink">
+          <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+          <div>
+            <p>Total Data</p>
+            <h3 id="totalCount">0</h3>
+          </div>
+        </article>
+        <article class="stat-card accent-green">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <p>Jumlah Green Flag</p>
+            <h3 id="greenCount">0</h3>
+          </div>
+        </article>
+        <article class="stat-card accent-red">
+          <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+          <div>
+            <p>Jumlah Red Flag</p>
+            <h3 id="redCount">0</h3>
+          </div>
+        </article>
+        <article class="stat-card accent-gold">
+          <div class="stat-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <p>Rata-rata Rating</p>
+            <h3 id="ratingAverage">0.0</h3>
+          </div>
+        </article>
+      </section>
+
+      <section class="toolbar-card">
+        <div class="toolbar-controls">
+          <label class="search-box" for="searchInput">
+            <i class="fas fa-search"></i>
+            <input id="searchInput" type="text" placeholder="Cari nama atau catatan..." />
+          </label>
+          <select id="categoryFilter">
+            <option value="all">Semua</option>
+            <option value="Teman">Teman</option>
+            <option value="Gebetan">Gebetan</option>
+            <option value="Rekan">Rekan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+          <select id="sortSelect">
+            <option value="newest">Tanggal terbaru</option>
+            <option value="oldest">Tanggal terlama</option>
+            <option value="name">Nama A-Z</option>
+            <option value="rating">Rating tertinggi</option>
+          </select>
+        </div>
+        <button id="addEntryBtn" class="primary-btn pulse-btn">
+          <i class="fas fa-plus"></i>
+          Tambah Data
+        </button>
+      </section>
+
+      <section id="entriesContainer" class="card-grid"></section>
+    </div>
+
+    <div id="entryModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modalTitle">Tambah Catatan</h3>
+          <button class="icon-btn" data-close-modal="true" aria-label="Tutup modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="entryForm" class="entry-form">
+          <div id="formError" class="form-error" role="alert"></div>
+
+          <label>
+            Nama
+            <input type="text" name="name" id="nameInput" required />
+          </label>
+
+          <label>
+            Kategori
+            <select name="category" id="categoryInput" required>
+              <option value="">Pilih kategori</option>
+              <option value="Teman">Teman</option>
+              <option value="Gebetan">Gebetan</option>
+              <option value="Rekan">Rekan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </label>
+
+          <label>
+            Green Flags
+            <textarea name="greenFlags" id="greenFlagsInput" rows="3"></textarea>
+          </label>
+
+          <label>
+            Red Flags
+            <textarea name="redFlags" id="redFlagsInput" rows="3"></textarea>
+          </label>
+
+          <label>
+            Rating
+            <input type="number" name="rating" id="ratingInput" min="1" max="5" required />
+          </label>
+
+          <label>
+            Catatan
+            <textarea name="note" id="noteInput" rows="3"></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-btn" data-close-modal="true">Batal</button>
+            <button type="submit" id="submitBtn" class="primary-btn">
+              <span class="btn-label">Simpan</span>
+              <span class="btn-spinner"><i class="fas fa-spinner fa-spin"></i></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-card confirm-card">
+        <h3>Hapus data?</h3>
+        <p>Apakah Anda yakin ingin menghapus data ini?</p>
+        <div class="modal-actions">
+          <button class="secondary-btn" data-close-modal="true">Batal</button>
+          <button id="confirmDeleteBtn" class="danger-btn">Ya</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
